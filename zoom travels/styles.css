@@ -1,0 +1,119 @@
+body{
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    text-align: center;
+}
+header{
+    background-color: rgb(0,145,255);
+    padding: 5px;
+    color: white;
+    position: sticky;
+    top: 0;
+}
+.div{
+    text-align: center;
+}
+span{
+    text-align: center;
+    margin: 0 15px;
+    font-size: 20px;
+    left: 75%;
+    position: absolute;
+}
+h1{
+    font-size: 22px;
+}
+a{
+    text-align: right;
+    text-decoration: none;
+    padding: 21px;
+    width: 97.62%;
+    top: 0;
+    position: sticky;
+    color: white;
+}
+img{
+    width: 50%;
+    margin: 15px;
+    align-items: center;
+}
+.a{
+    text-align: center;
+    margin: 0 auto;
+    position: absolute;
+    left: 64;
+    font-size: 60px;
+    color: rgba(255,255,255,0.55);
+    background-color: black;
+    border: none;
+    top: 64%;
+    cursor: pointer;
+}
+.b{
+    cursor: pointer;
+    text-align: center;
+    margin: 0 auto;
+    position: absolute;
+    left: 33%;
+    font-size: 60px;
+    color: rgba(255,255,255,0.55);
+    background-color: black;
+    border: none;
+    top: 64%;
+}
+.b:hover{
+    border: 2px solid gray;
+    border-radius: 30px;
+}
+.a:hover{
+    border: 2px solid gray;
+    border-radius: 50px; 
+}
+.di{
+    text-align: center;
+    background-color: black;
+    width: 40%;
+    margin: 10px auto;
+}
+.yes{
+    border: none;
+    border-radius: 5px;
+    background-color: orangered;
+    padding: 10px;
+    color: white;
+}
+footer{
+    padding: 10px;
+    background-color: blue;
+    border-radius: 10px;
+}
+.slider{
+    max-width: 700px;
+    position: relative;
+    margin: 30px auto;
+    overflow: hidden;
+    border-radius: 10px;
+}
+.slides img{
+    width: 100;
+    height: 400%;
+    object-fit: contain;
+    flex-shrink: 0;
+    background-color: black;
+}
+.prev,.next{
+    padding: 8px 12px;
+    font-weight: bold;
+    border-radius: 50%;
+    position: absolute;
+    color: aqua;
+}
+.jamb{
+    background-color: aqua;
+    padding: 10px;
+    border-radius: 10px;
+    width: 10%;
+}
+.due{
+    color: aqua;
+}

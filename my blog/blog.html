@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>My Awesome Blog ✨</title>
+  <style>
+    body {
+      font-family: Comic Sans MS, cursive, sans-serif;
+      background: #ffe4f7;
+      margin: 0;
+      padding: 0;
+      text-align: center;
+    }
+    header {
+      background: pink;
+      color: white;
+      padding: 20px;
+    }
+    h1 {
+      margin: 0;
+    }
+    .post {
+      background: white;
+      margin: 20px auto;
+      padding: 15px;
+      width: 80%;
+      border-radius: 10px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+      text-align: left;
+    }
+    .post h2 {
+      color: darkblue;
+    }
+    .post p {
+      color: #333;
+    }
+    #newPostBtn {
+      background: purple;
+      color: white;
+      border: none;
+      padding: 10px 15px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 14px;
+      margin-bottom: 20px;
+    }
+    #newPostBtn:hover {
+      background: darkviolet;
+    }
+
+    .adminPosts{
+        background-color: rgb(236, 191, 236);
+        border: 1px solid rgb(124, 13, 124);
+        border-radius: 5px;
+        box-shadow: #333;
+    }
+    .bloggerPosts{
+        background-color: rgb(191, 219, 236);
+        border: 1px solid rgb(13, 83, 124);
+        border-radius: 5px;
+        box-shadow: #333;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>💻 Kingsley's BLog 🚀</h1>
+    <p>Welcome to my totally epic blog site!</p>
+  </header>
+
+  <button id="newPostBtn" onclick="addPostFromAdmin()">+ Add New Admin Post</button>
+  <button id="newPostBtn" style="background-color: blue;" onclick="addPostFromBlogger()">+ Add New Blogger Post</button>
+`
+  <div id="posts">
+    <div class="post">
+      <h2>My First Blog Post 🎉</h2>
+      <p>Hi guys! This is my first blog post. I’m learning how to code websites and I think this is really cool 😎.</p>
+    </div>
+    <div class="post">
+      <h2>Football Today ⚽</h2>
+      <p>Today I scored i goal in school😂. I was on fire 🔥.</p>
+    </div>
+  </div>
+
+  <script>
+    function addPostFromAdmin() {
+      let title = prompt("Enter your post title:");
+      let content = prompt("Write something for your post:");
+      if (title && content) {
+        let postsDiv = document.getElementById("posts");
+        postsDiv.innerHTML += `
+          <div class="post adminPosts">
+            <div>😎</div>
+            <h2>${title}</h2>
+            <p>${content}</p>
+            <i>This post was generated from admin panel</i>
+          </div>
+        `;
+      }
+    }
+    function addPostFromBlogger() {
+      let title = prompt("Enter your post title:");
+      let content = prompt("Write something for your post:");
+      if (title && content) {
+        let postsDiv = document.getElementById("posts");
+        postsDiv.innerHTML += `
+          <div class="post bloggerPosts">
+            <div>😎</div>
+            <h2>${title}</h2>
+            <p>${content}</p>
+            <i>This post was generated from admin panel</i>
+          </div>
+        `;
+      }
+    }
+  </script>
+
+</body>
+</html>

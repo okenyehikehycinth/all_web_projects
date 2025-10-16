@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>My Car Company</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f0f0f0;
+      text-align: center;
+      padding: 20px;
+    }
+    h1 {
+      color: darkblue;
+    }
+    .car {
+      border: 2px solid black;
+      padding: 10px;
+      margin: 10px;
+      background: white;
+      border-radius: 10px;
+    }
+    button {
+      background: blue;
+      color: white;
+      padding: 5px 10px;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    button:hover {
+      background: darkblue;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>🚗 King's Cool Cars Inc.</h1>
+  <p>Welcome to my car company website. Check out our cars below!</p>
+
+  <div id="cars"></div>
+
+  <button onclick="addCar()">Add a New Car</button>
+
+  <script>
+    // starting cars
+    let cars = [
+      { name: "Toyota Prado", price: 20000 },
+      { name: "Lexus RX 350", price: 35000 }
+    ];
+
+    function showCars() {
+      let carDiv = document.getElementById("cars");
+      carDiv.innerHTML = "";
+      cars.forEach(function(car, index) {
+        carDiv.innerHTML += `
+          <div class="car">
+            <h3>${car.name}</h3>
+            <p>Price: $${car.price}</p>
+            <button onclick="removeCar(${index})">Remove</button>
+          </div>
+        `;
+      });
+    }
+
+    function addCar() {
+      let name = prompt("Enter car name:");
+      let price = prompt("Enter car price:");
+      if (name && price) {
+        cars.push({ name: name, price: price });
+        showCars();
+      }
+    }
+
+    function removeCar(index) {
+      cars.splice(index, 1);
+      showCars();
+    }
+
+    // show cars when page loads
+    showCars();
+  </script>
+
+</body>
+</html>

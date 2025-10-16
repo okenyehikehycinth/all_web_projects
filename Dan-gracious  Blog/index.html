@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dan-gracious blog</title>
+    <style>
+     body {
+      font-family: Comic Sans MS, cursive, sans-serif;
+      background: #801f63;
+      margin: 0;
+      padding: 0;
+      text-align: center;
+    }
+    header {
+      background: rgb(219, 89, 219);
+      color: white;
+      padding: 20px;
+    }
+    h1 {
+      margin: 0;
+    }
+    .post {
+      background: white;
+      margin: 20px auto;
+      padding: 15px;
+      width: 80%;
+      border-radius: 10px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+      text-align: left;
+    }
+    .post h2 {
+      color: darkblue;
+    }
+    .post p {
+      color: #333;
+    }
+    #newPostBtn {
+      background: purple;
+      color: white;
+      border: none;
+      padding: 10px 15px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 14px;
+      margin-bottom: 20px;
+    }
+    #newPostBtn:hover {
+      background: darkviolet;
+    }
+
+    .adminPosts{
+        background-color: rgb(236, 191, 236);
+        border: 1px solid rgb(124, 13, 124);
+        border-radius: 5px;
+        box-shadow: #333;
+    }
+    .bloggerPosts{
+        background-color: rgb(191, 219, 236);
+        border: 1px solid rgb(13, 83, 124);
+        border-radius: 5px;
+        box-shadow: #333;
+    }
+    </style>
+</head>
+<body>
+<header> 
+    <h1>Welcome to Dan-Gracious Land High School Blog🏫</h1>
+    <p>We give you new updates from our school.</p>
+  </header>
+    <button id="newPostBtn" onclick="addPostFromAdmin()">+ Add New Admin Post</button>
+    <button id="newPostBtn" style="background-color: blue;" onclick="addPostFromBlogger()">+ Add New Blogger Post</button>
+
+  <div id="posts">
+    <div class="post">
+      <h2>This post is coming from the principal.</h2>
+      <p>Students should prepare for the welcome test happening on Monday 📖.</p>
+    </div>
+    <div class="post">
+      <h2>From the director.</h2>
+      <p>Students are not allowed to by any other not aside from school note..</p>
+    </div>
+  </div>
+
+  <script>
+     function addPostFromAdmin() {
+      let title = prompt("Enter your post title:");
+      let content = prompt("Write something for your post:");
+      if (title && content) {
+        let postsDiv = document.getElementById("posts");
+        postsDiv.innerHTML += `
+          <div class="post adminPosts">
+            <div>😎</div>
+            <h2>${title}</h2>
+            <p>${content}</p>
+            <i>This post was generated from admin panel</i>
+          </div>
+        `;
+      }
+    }
+    function addPostFromBlogger() {
+      let title = prompt("Enter your post title:");
+      let content = prompt("Write something for your post:");
+      if (title && content) {
+        let postsDiv = document.getElementById("posts");
+        postsDiv.innerHTML += `
+          <div class="post bloggerPosts">
+            <div>😎</div>
+            <h2>${title}</h2>
+            <p>${content}</p>
+            <i>This post was generated from new blogger</i>
+          </div>
+        `;
+      }
+    } 
+  </script>
+</body>
+</html>

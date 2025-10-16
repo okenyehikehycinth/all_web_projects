@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Learn math</title>
+    <style>
+        .questionPart{
+            width: 70%;
+            border:5px solid rgb(7, 66, 47);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 40px;
+            padding: 30px;
+            letter-spacing: 30px;
+            background-color: rgb(87, 104, 96);
+            border-radius: 5px;
+            font-family: cursive;
+            color:white;
+            margin-bottom: 5px;
+        }
+        .answer{
+          margin: 20px;
+          font-size: 20px;
+          display: none;
+        }
+
+        .answer span{
+            color:rgb(19, 172, 123);
+            font-weight: bold;
+        }
+        body{
+            background-color: rgb(13, 77, 45);
+        }
+    </style>
+</head>
+<body>
+    <div style="display: flex; align-items: center; justify-content: center; flex-direction: column;">
+        <div class="questionPart">Start</div>
+        <div class="answer">The answer is <span>4</span>🤣🤣🤣</div>
+        <div>
+        <button class="new" style="padding:10px; background-color: rgb(7, 66, 47);; cursor: pointer; color: white; border: 1px solid white; border-radius: 5px;" >New question</button>
+        <button class="ansBut" style="padding:10px; background-color: rgb(66, 55, 7);; cursor: pointer; color: white; border: 1px solid white; border-radius: 5px;" >Show answer</button>
+        </div>
+    </div>
+
+    <script>
+        const showAnsButton = document.querySelector('.ansBut')
+        const newQuestButton = document.querySelector('.new')
+        let question = document.querySelector('.questionPart')
+        const answer = document.querySelector('.answer')
+        const answerMain = document.querySelector('.answer span')
+        let firstNum = ""
+        let secondNum = ""
+        let solution = ""
+        const signs = ["+", "-", "*", "/"]
+     
+        showAnsButton.addEventListener('click', ()=>{
+            answer.style.display = "block"
+             answerMain.innerHTML = solution
+        })
+        
+        newQuestButton.addEventListener('click', ()=>{
+            firstNum = Math.ceil(Math.random() * 10)
+            secondNum = Math.ceil(Math.random() * 10)
+         let num = Math.floor(Math.random() * signs.length);
+         question.innerHTML = firstNum + " " + signs[num] + " " + secondNum
+
+         if(Number(firstNum) < Number(secondNum) && signs[num] === "/"){
+   solution = Number(eval(firstNum + " " + signs[num] + " " + secondNum)).toFixed(2)
+         }else{
+            solution = eval(firstNum + " " + signs[num] + " " + secondNum)
+         }
+            answer.style.display = "none"
+        })
+        
+    </script>
+</body>
+</html>

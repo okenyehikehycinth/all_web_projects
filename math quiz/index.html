@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Math Quiz</title>
+  <style>
+    body{
+        font-family: cursive;
+        background-color: rgb(18, 77, 18);
+        text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <h1>Random Math Quiz</h1>
+  <button onclick="generateQuestion()">New Question</button>
+  <p id="question"></p>
+  <p id="answer"></p>
+
+  <script>
+    function generateQuestion() {
+      // random numbers 1–10
+      let firstNum = Math.floor(Math.random() * 10) + 1;
+      let secondNum = Math.floor(Math.random() * 10) + 1;
+
+      // random operator
+      let signs = ["+", "-", "*", "/"];
+      let num = Math.floor(Math.random() * signs.length);
+
+      // build expression
+      let expression = `${firstNum} ${signs[num]} ${secondNum}`;
+      document.getElementById("question").textContent = "Question: " + expression;
+
+      // calculate result
+      let result = eval(expression);
+      let twoDp = parseFloat(result.toFixed(2));
+
+      document.getElementById("answer").textContent = "Answer: " + twoDp;
+    }
+  </script>
+</body>
+</html>
